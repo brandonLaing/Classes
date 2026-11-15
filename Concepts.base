@@ -1,0 +1,18 @@
+filters:
+  and:
+    - type == "concept"
+views:
+  - type: table
+    name: All concepts
+    order:
+      - file.name
+      - courses
+      - file.backlinks
+  - type: table
+    name: Shared across classes
+    filters:
+      and:
+        - courses.length > 1
+    order:
+      - file.name
+      - courses
