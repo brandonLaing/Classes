@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Prep.md",
+                "file": "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Review.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "CS304 Ch6 Prep"
+              "title": "CS304 Ch6 Review"
             }
           }
         ]
@@ -169,13 +169,23 @@
               "icon": "lucide-list",
               "title": "Outline"
             }
+          },
+          {
+            "id": "001351217762e66e",
+            "type": "leaf",
+            "state": {
+              "type": "git-view",
+              "state": {},
+              "icon": "git-pull-request",
+              "title": "Source Control"
+            }
           }
-        ]
+        ],
+        "currentTab": 5
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -186,15 +196,16 @@
       "templates:Insert template": false,
       "command-palette:Open command palette": false,
       "bases:Create new base": false,
-      "obsidian-excalidraw-plugin:New drawing": false
+      "obsidian-excalidraw-plugin:New drawing": false,
+      "obsidian-git:Open Git source control": false
     }
   },
-  "active": "3f9ce3e1d55342d1",
+  "active": "5aa9135a9e1761a7",
   "lastOpenFiles": [
+    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Prep.md",
     "ClassesRepo",
     "01 Courses/CS431 - Operating Systems/Slides/Virtual-Memory-1.pdf",
     "01 Courses/CS431 - Operating Systems/Slides/Virtual-Memory.pdf",
-    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Prep.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Review.md",
     "01 Courses/CS431 - Operating Systems/Slides/Memory-Management.pdf",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch5 Prep.md",
@@ -216,7 +227,6 @@
     "02 Concepts/GPT-3.md",
     "01 Courses/CS431 - Operating Systems/Slides/Deadlocks.pdf",
     "00 Inbox/Untitled.md",
-    "01 Courses/APEX/Notes",
     "01 Courses/CS470 - Database Systems/Study Guides/CS470 Exam 1 Prep.md",
     "01 Courses/CS470 - Database Systems/Study Guides/CS470 Exam 1 Review.md",
     "01 Courses/CS470 - Database Systems/CS470 - Database Systems.md",

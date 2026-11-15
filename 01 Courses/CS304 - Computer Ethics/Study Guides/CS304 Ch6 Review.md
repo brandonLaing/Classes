@@ -4,7 +4,7 @@ chapter: 6
 topic: Privacy and the Government
 tags: [CS304, ethics, privacy, surveillance, government, exam-prep, review]
 ---
-
+test
 # CS304 Ch6 Review: Privacy and the Government
 
 A read-through review of Quinn Chapter 6. No questions here, just the material explained. For practice, use [[CS304 Ch6 Prep]], which answers every question on the instructor's review sheet.
