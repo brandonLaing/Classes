@@ -27,32 +27,6 @@
             "state": {
               "type": "excalidraw",
               "state": {
-                "file": "01 Courses/CS431 - Operating Systems/Excalidraw/Drawing 2026-11-16 11.32.35.excalidraw.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "Drawing 2026-11-16 11.32.35.excalidraw"
-            }
-          },
-          {
-            "id": "ac5147c3f619a445",
-            "type": "leaf",
-            "state": {
-              "type": "split-diff-view",
-              "state": {
-                "aFile": ".obsidian/workspace.json",
-                "bFile": ".obsidian/workspace.json",
-                "aRef": ""
-              },
-              "icon": "diff",
-              "title": "Diff: workspace.json  (Working Tree)"
-            }
-          },
-          {
-            "id": "5cb2e6a53db7a861",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
                 "file": "01 Courses/CS431 - Operating Systems/Excalidraw/Hw3.md"
               },
               "icon": "excalidraw-icon",
@@ -60,7 +34,7 @@
             }
           }
         ],
-        "currentTab": 3
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -239,8 +213,10 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "3f9ce3e1d55342d1",
+  "active": "a0c8e0be6daac663",
   "lastOpenFiles": [
+    "01 Courses/CS431 - Operating Systems/Excalidraw/Drawing 2026-11-16 11.32.35.excalidraw.pdf",
+    "01 Courses/CS431 - Operating Systems/Excalidraw/Drawing 2026-11-16 11.32.35.excalidraw.md",
     "01 Courses/CS431 - Operating Systems/Excalidraw/Hw3.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch7 Prep.md",
     "01 Courses/CS431 - Operating Systems/Homework/CS431_HW3_Page_Replacement_Template.ipynb",
@@ -260,7 +236,6 @@
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch8 Review.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch7 Review.md",
     "Attachments/Excalidraw/Drawing 2026-11-18 14.55.52.excalidraw.md",
-    "01 Courses/CS431 - Operating Systems/Excalidraw/Drawing 2026-11-16 11.32.35.excalidraw.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Prep.md",
     "Attachments/Excalidraw/Drawing 2026-11-16 11.32.27.excalidraw.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Review.md",
@@ -276,7 +251,6 @@
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch4 Prep.md",
     "01 Courses/CS304 - Computer Ethics/CS304 - Computer Ethics.md",
     "02 Concepts/GPT-3.md",
-    "00 Inbox/Untitled.md",
     "Attachments/CS470_RA_1_base_tables.png",
     "Attachments/CS470_RA_2_unary_set_product.png",
     "Attachments/CS470_RA_4_division_aggregate.png",
