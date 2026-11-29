@@ -11,11 +11,11 @@
             "id": "5aa9135a9e1761a7",
             "type": "leaf",
             "state": {
-              "type": "excalidraw",
+              "type": "pdf",
               "state": {
-                "file": "01 Courses/CS431 - Operating Systems/Excalidraw/Hw3.md"
+                "file": "01 Courses/CS431 - Operating Systems/Excalidraw/Hw3.pdf"
               },
-              "icon": "excalidraw-icon",
+              "icon": "lucide-file-text",
               "title": "Hw3"
             }
           }
@@ -116,7 +116,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "01 Courses/CS431 - Operating Systems/Excalidraw/Hw3.md",
+                "file": "01 Courses/CS431 - Operating Systems/Excalidraw/Hw3.pdf",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -200,8 +200,9 @@
   },
   "active": "5aa9135a9e1761a7",
   "lastOpenFiles": [
-    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Prep.md",
     "01 Courses/CS431 - Operating Systems/Excalidraw/Hw3.md",
+    "01 Courses/CS431 - Operating Systems/Excalidraw/Hw3.pdf",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Prep.md",
     "01 Courses/CS431 - Operating Systems/Excalidraw/Drawing 2026-11-16 11.32.35.excalidraw.pdf",
     "01 Courses/CS431 - Operating Systems/Excalidraw/Drawing 2026-11-16 11.32.35.excalidraw.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch7 Prep.md",
@@ -214,7 +215,6 @@
     "01 Courses/CS470 - Database Systems/Study Guides/CS470_Exam_Recap_and_Practice.pdf",
     "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets/Chapter 10 Review.pdf",
     "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets/Chapter 8 Review Questions.pdf",
-    "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets/Chapter 7 Review Questions.pdf",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch10 Prep.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch10 Review.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch8 Prep.md",
