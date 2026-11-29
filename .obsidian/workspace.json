@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Prep.md",
+                "file": "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Review.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "CS304 Ch6 Prep"
+              "title": "CS304 Ch6 Review"
             }
           }
         ]
@@ -200,9 +200,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "5aa9135a9e1761a7",
+  "active": "3f9ce3e1d55342d1",
   "lastOpenFiles": [
-    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Review.md",
+    "01 Courses/CS431 - Operating Systems/Homework/CS431_HW3_Page_Replacement_Template.ipynb",
+    "01 Courses/CS431 - Operating Systems/Homework",
+    "01 Courses/CS431 - Operating Systems/New folder",
     "01 Courses/CS470 - Database Systems/CS470_HW3_commented.sql",
     "01 Courses/CS470 - Database Systems/CS470_HW3.sql",
     "01 Courses/CS470 - Database Systems/Homework/SQLAssignment1.sql",
@@ -212,11 +214,10 @@
     "ClassesRepo",
     "01 Courses/CS431 - Operating Systems/Slides/Virtual-Memory-1.pdf",
     "01 Courses/CS431 - Operating Systems/Slides/Virtual-Memory.pdf",
-    "01 Courses/CS431 - Operating Systems/Slides/Memory-Management.pdf",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Review.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch5 Prep.md",
     "01 Courses/CS431 - Operating Systems/Study Guides/CS431 Deadlocks Review.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch5 Review.md",
-    "01 Courses/CS470 - Database Systems/Slides/Ch30-Database Security.pdf",
     "01 Courses/CS470 - Database Systems/Study Guides/CS470 Ch30 Study Guide.md",
     "01 Courses/CS461 - Artificial Intelligence/Study Guides/CS461 Exam 1 Quiz Review.md",
     "Attachments/Excalidraw/Drawing 2026-10-05 17.01.37.excalidraw.md",
