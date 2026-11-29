@@ -15,6 +15,9 @@ term: Fall 2026
 - [[CS304 Ch4 Review]] · [[CS304 Ch4 Prep]] — Ch4 Intellectual Property
 - [[CS304 Ch5 Review]] · [[CS304 Ch5 Prep]] — Ch5 Information Privacy
 - [[CS304 Ch6 Review]] · [[CS304 Ch6 Prep]] — Ch6 Privacy and the Government
+- [[CS304 Ch7 Review]] · [[CS304 Ch7 Prep]] — Ch7 Computer and Network Security
+- [[CS304 Ch8 Review]] · [[CS304 Ch8 Prep]] — Ch8 Computer Reliability
+- [[CS304 Ch10 Review]] · [[CS304 Ch10 Prep]] — Ch10 Work, Wealth, and AI
 
 ## Class notes
 ```base
