@@ -20,8 +20,35 @@
               "icon": "lucide-file",
               "title": "CS304 Ch6 Prep"
             }
+          },
+          {
+            "id": "a0c8e0be6daac663",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "01 Courses/CS431 - Operating Systems/Excalidraw/Drawing 2026-11-16 11.32.35.excalidraw.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "Drawing 2026-11-16 11.32.35.excalidraw"
+            }
+          },
+          {
+            "id": "ac5147c3f619a445",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch7 Prep.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "CS304 Ch7 Prep"
+            }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -118,7 +145,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "01 Courses/CS470 - Database Systems/Slides/Ch08-Relational Algebra and Relational Calculus.pdf",
+                "file": "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch7 Prep.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -200,23 +227,33 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "5aa9135a9e1761a7",
+  "active": "ac5147c3f619a445",
   "lastOpenFiles": [
+    "Claude outputs/part3.sh",
+    "Claude outputs",
+    "01 Courses/CS470 - Database Systems/Study Guides/CS470_Exam_Recap_and_Practice.pdf",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets/Chapter 10 Review.pdf",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets/Chapter 8 Review Questions.pdf",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets/Chapter 7 Review Questions.pdf",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch10 Prep.md",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch10 Review.md",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch8 Prep.md",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch8 Review.md",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch7 Prep.md",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch7 Review.md",
+    "Attachments/Excalidraw/Drawing 2026-11-18 14.55.52.excalidraw.md",
+    "01 Courses/CS431 - Operating Systems/Excalidraw/Drawing 2026-11-16 11.32.35.excalidraw.md",
+    "01 Courses/CS431 - Operating Systems/Excalidraw/Drawing 2026-11-16 11.32.35.excalidraw.pdf",
+    "01 Courses/CS431 - Operating Systems/Slides/Virtual-Memory.pdf",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Prep.md",
+    "Attachments/Excalidraw/Drawing 2026-11-16 11.32.27.excalidraw.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Review.md",
     "01 Courses/CS470 - Database Systems/CS470_HW3_commented.sql",
     "01 Courses/CS470 - Database Systems/CS470_HW3.sql",
-    "01 Courses/CS470 - Database Systems/Homework/SQLAssignment1.sql",
-    "01 Courses/CS470 - Database Systems/Homework",
-    "01 Courses/CS470 - Database Systems/New folder",
-    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Prep.md",
-    "ClassesRepo",
-    "01 Courses/CS431 - Operating Systems/Slides/Virtual-Memory-1.pdf",
-    "01 Courses/CS431 - Operating Systems/Slides/Virtual-Memory.pdf",
-    "01 Courses/CS431 - Operating Systems/Slides/Memory-Management.pdf",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch5 Prep.md",
     "01 Courses/CS431 - Operating Systems/Study Guides/CS431 Deadlocks Review.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch5 Review.md",
-    "01 Courses/CS470 - Database Systems/Slides/Ch30-Database Security.pdf",
     "01 Courses/CS470 - Database Systems/Study Guides/CS470 Ch30 Study Guide.md",
     "01 Courses/CS461 - Artificial Intelligence/Study Guides/CS461 Exam 1 Quiz Review.md",
     "Attachments/Excalidraw/Drawing 2026-10-05 17.01.37.excalidraw.md",
@@ -228,18 +265,9 @@
     "02 Concepts/GPT-3.md",
     "00 Inbox/Untitled.md",
     "01 Courses/CS470 - Database Systems/Study Guides/CS470 Exam 1 Prep.md",
-    "01 Courses/CS470 - Database Systems/Study Guides/CS470 Exam 1 Review.md",
-    "01 Courses/CS470 - Database Systems/CS470 - Database Systems.md",
-    "01 Courses/CS361 - Cybersecurity/Assignments/Module 5 - Blue River Security Protection Challenge.md",
-    "01 Courses/CS470 - Database Systems/Lectures/Ch8 - Relational Algebra.md",
     "Attachments/CS470_RA_1_base_tables.png",
     "Attachments/CS470_RA_2_unary_set_product.png",
     "Attachments/CS470_RA_4_division_aggregate.png",
-    "Attachments/CS470_RA_3_joins.png",
-    "01 Courses/CS431 - Operating Systems/CS431 - Operating Systems.md",
-    "01 Courses/CS361 - Cybersecurity/CS361 - Cybersecurity.md",
-    "01 Courses/CS431 - Operating Systems/Lectures/Concurrency.md",
-    "01 Courses/CS431 - Operating Systems/Class Notes/CS431 2026-08-26.md",
-    "01 Courses/CS431 - Operating Systems/Class Notes/CS431 2026-08-31.md"
+    "Attachments/CS470_RA_3_joins.png"
   ]
 }
