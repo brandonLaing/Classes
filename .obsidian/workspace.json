@@ -11,20 +11,6 @@
             "id": "5aa9135a9e1761a7",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Prep.md",
-                "mode": "preview",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "CS304 Ch6 Prep"
-            }
-          },
-          {
-            "id": "a0c8e0be6daac663",
-            "type": "leaf",
-            "state": {
               "type": "excalidraw",
               "state": {
                 "file": "01 Courses/CS431 - Operating Systems/Excalidraw/Hw3.md"
@@ -33,8 +19,7 @@
               "title": "Hw3"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -213,11 +198,12 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "a0c8e0be6daac663",
+  "active": "5aa9135a9e1761a7",
   "lastOpenFiles": [
+    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Prep.md",
+    "01 Courses/CS431 - Operating Systems/Excalidraw/Hw3.md",
     "01 Courses/CS431 - Operating Systems/Excalidraw/Drawing 2026-11-16 11.32.35.excalidraw.pdf",
     "01 Courses/CS431 - Operating Systems/Excalidraw/Drawing 2026-11-16 11.32.35.excalidraw.md",
-    "01 Courses/CS431 - Operating Systems/Excalidraw/Hw3.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch7 Prep.md",
     "01 Courses/CS431 - Operating Systems/Homework/CS431_HW3_Page_Replacement_Template.ipynb",
     "01 Courses/CS431 - Operating Systems/Homework",
@@ -229,14 +215,12 @@
     "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets/Chapter 10 Review.pdf",
     "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets/Chapter 8 Review Questions.pdf",
     "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets/Chapter 7 Review Questions.pdf",
-    "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch10 Prep.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch10 Review.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch8 Prep.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch8 Review.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch7 Review.md",
     "Attachments/Excalidraw/Drawing 2026-11-18 14.55.52.excalidraw.md",
-    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Prep.md",
     "Attachments/Excalidraw/Drawing 2026-11-16 11.32.27.excalidraw.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch6 Review.md",
     "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch5 Prep.md",
