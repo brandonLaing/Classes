@@ -26,6 +26,8 @@ term: Fall 2026
 - [[CS470 Exam 1 Review]]
 - [[CS470 Exam 1 Prep]]
 - [[CS470_Exam_Recap_and_Practice.pdf|Exam Recap & Practice (instructor PDF)]]
+- [[CS470 Exam 2 Prep]]
+- [[CS470_Exam2_Study_Guide.pdf|Exam 2 Study Guide (instructor PDF)]]
 
 ## Class notes
 ```base
