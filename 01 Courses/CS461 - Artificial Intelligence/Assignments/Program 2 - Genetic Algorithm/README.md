@@ -6,11 +6,11 @@ python main.py
 ```
 Settings are constants at the top of `main.py`.
 
-It runs the GA once, starting at mutation rate 0.01. Whenever the average fitness levels off (< 1% improvement), it halves the mutation rate, and it keeps doing that while the cuts keep helping, up to `MAX_CUTS` times. It prints best / average / worst fitness, the improvement % and the current mutation rate every generation, and marks each cut. At the end it prints the best schedule ordered by time, writes it to `schedule_output.txt`, and draws a fitness chart in the terminal.
+It runs the GA once, starting at mutation rate 0.01. Whenever the average fitness levels off (< 1% improvement), it halves the mutation rate, and it keeps doing that while the cuts keep helping, up to `MAXIMUM_CUTS` times. It prints best / average / worst fitness, the improvement % and the current mutation rate every generation, and marks each cut. At the end it prints the best schedule ordered by time, writes it to `schedule_output.txt`, and draws a fitness chart in the terminal.
 
 | File | Contents |
 |---|---|
 | `main.py` | settings, run, printing, chart |
 | `scheduler/data.py` | Appendix A data + lookup tables |
 | `scheduler/fitness.py` | fitness function (vectorized over the population) |
-| `scheduler/ga.py` | genetic algorithm, including the in-run mutation-rate halving |
+| `scheduler/genetic_algorithm.py` | genetic algorithm, including the in-run mutation-rate halving |

@@ -3,84 +3,102 @@
 Run:  python main.py
 Change the settings below to try other values.
 """
-import plotext as plt
+import plotext
 
 from scheduler import data
-from scheduler.ga import GAConfig, GeneticAlgorithm
+from scheduler.genetic_algorithm import GeneticAlgorithm, GeneticAlgorithmSettings
 
 # ------------------------------------------------------------------ settings --
-POPULATION_SIZE = 500        # spec: N >= 250
-MUTATION_RATE = 0.01         # starting rate; halved during the run while cuts keep helping
-ELITISM = 2                  # best parents copied unchanged each generation
-MIN_GENERATIONS = 100        # spec: at least 100
-MAX_GENERATIONS = 2000       # safety cap
-IMPROVEMENT_THRESHOLD = -3.0  # "levelled off" / stop when average fitness improves less than this (%)
-CUT_SPACING = 10             # generations between mutation-rate cuts
-MAX_CUTS = 3                 # most times the mutation rate may be halved in one run
-SEED = 467
+POPULATION_SIZE = 500                # spec: at least 250
+MUTATION_RATE = 0.01                 # starting rate; halved during the run while cuts keep helping
+ELITE_COUNT = 2                      # best parents copied unchanged each generation
+MINIMUM_GENERATIONS = 100            # spec: at least 100
+MAXIMUM_GENERATIONS = 2000           # safety cap
+IMPROVEMENT_THRESHOLD_PERCENT = -3.0 # "levelled off" / stop when average fitness improves less than this
+GENERATIONS_BETWEEN_CUTS = 10        # generations between mutation-rate cuts
+MAXIMUM_CUTS = 3                     # most times the mutation rate may be halved in one run
+RANDOM_SEED = 467
 OUTPUT_FILE = "schedule_output.txt"
 
 
-def format_gen(s):
-    imp = "    -   " if s.improvement_pct != s.improvement_pct else f"{s.improvement_pct:+8.2f}%"
-    return (f"gen {s.generation:4d}  best {s.best:7.3f}  avg {s.average:7.3f}  "
-            f"worst {s.worst:7.3f}  improve {imp}  mut {s.mutation_rate:g}"
-            + (f"   <- {s.note}" if s.note else ""))
+def format_generation_line(statistics):
+    if statistics.improvement_percent != statistics.improvement_percent:   # NaN for generation 0
+        improvement_text = "    -   "
+    else:
+        improvement_text = f"{statistics.improvement_percent:+8.2f}%"
+    line = (f"gen {statistics.generation:4d}  best {statistics.best_fitness:7.3f}  "
+            f"avg {statistics.average_fitness:7.3f}  worst {statistics.worst_fitness:7.3f}  "
+            f"improve {improvement_text}  mut {statistics.mutation_rate:g}")
+    if statistics.note:
+        line += f"   <- {statistics.note}"
+    return line
 
 
-def format_schedule(fit, rooms, times, facs):
-    lines = [f"Best fitness: {fit:.3f}", "",
+def format_schedule(best_fitness, rooms, times, facilitators):
+    lines = [f"Best fitness: {best_fitness:.3f}", "",
              f"{'Time':<7}{'Activity':<10}{'Room':<12}{'Cap':>4}{'Enr':>5}  Facilitator"]
-    for a in sorted(range(data.N_ACT), key=lambda a: (times[a], a)):   # ordered by time
-        room, cap = data.ROOMS[rooms[a]]
-        act = data.ACTIVITIES[a]
-        lines.append(f"{data.TIMES[times[a]]:<7}{act.name:<10}{room:<12}{cap:>4}"
-                     f"{act.enrollment:>5}  {data.FACILITATORS[facs[a]]}")
+    activities_by_time = sorted(range(data.NUMBER_OF_ACTIVITIES),
+                                key=lambda activity_index: (times[activity_index], activity_index))
+    for activity_index in activities_by_time:
+        room_name, capacity = data.ROOMS[rooms[activity_index]]
+        activity = data.ACTIVITIES[activity_index]
+        time_text = data.TIMES[times[activity_index]]
+        facilitator_name = data.FACILITATORS[facilitators[activity_index]]
+        lines.append(f"{time_text:<7}{activity.name:<10}{room_name:<12}{capacity:>4}"
+                     f"{activity.enrollment:>5}  {facilitator_name}")
     return "\n".join(lines)
 
 
-def plot(history):
-    g = [s.generation for s in history]
-    plt.clf()
-    plt.plot(g, [s.best for s in history], label="best")
-    plt.plot(g, [s.average for s in history], label="average")
-    plt.plot(g, [s.worst for s in history], label="worst")
-    plt.title("Fitness over generations")
-    plt.xlabel("generation")
-    plt.ylabel("fitness")
-    plt.plotsize(100, 25)
-    plt.show()
+def plot_fitness_history(history):
+    generations = [statistics.generation for statistics in history]
+    plotext.clf()
+    plotext.plot(generations, [statistics.best_fitness for statistics in history], label="best")
+    plotext.plot(generations, [statistics.average_fitness for statistics in history], label="average")
+    plotext.plot(generations, [statistics.worst_fitness for statistics in history], label="worst")
+    plotext.title("Fitness over generations")
+    plotext.xlabel("generation")
+    plotext.ylabel("fitness")
+    plotext.plotsize(100, 25)
+    plotext.show()
 
 
 def main():
-    cfg = GAConfig(population_size=POPULATION_SIZE, mutation_rate=MUTATION_RATE, elitism=ELITISM,
-                   min_generations=MIN_GENERATIONS, max_generations=MAX_GENERATIONS,
-                   improvement_threshold=IMPROVEMENT_THRESHOLD, cut_spacing=CUT_SPACING,
-                   max_cuts=MAX_CUTS, seed=SEED)
+    settings = GeneticAlgorithmSettings(
+        population_size=POPULATION_SIZE,
+        mutation_rate=MUTATION_RATE,
+        elite_count=ELITE_COUNT,
+        minimum_generations=MINIMUM_GENERATIONS,
+        maximum_generations=MAXIMUM_GENERATIONS,
+        improvement_threshold_percent=IMPROVEMENT_THRESHOLD_PERCENT,
+        generations_between_cuts=GENERATIONS_BETWEEN_CUTS,
+        maximum_cuts=MAXIMUM_CUTS,
+        random_seed=RANDOM_SEED)
 
     # 1. One run: print the metrics every generation (the rate is halved along the way)
-    ga = GeneticAlgorithm(cfg)
-    fit, rooms, times, facs = ga.run(on_generation=lambda s: print(format_gen(s)))
-    print(f"\nStopped after {ga.generation} generations "
-          f"(avg improvement {ga.history[-1].improvement_pct:+.3f}%)")
+    genetic_algorithm = GeneticAlgorithm(settings)
+    best_fitness, rooms, times, facilitators = genetic_algorithm.run(
+        on_generation=lambda statistics: print(format_generation_line(statistics)))
+    print(f"\nStopped after {genetic_algorithm.generation} generations "
+          f"(avg improvement {genetic_algorithm.history[-1].improvement_percent:+.3f}%)")
 
     # 2. Mutation-rate changes during the run
     print("\nMutation rate changes:")
-    for s in ga.history:
-        if s.note:
-            print(f"  gen {s.generation:4d}: {s.note}")
-    print(f"Final mutation rate: {ga.mutation_rate:g}\n")
+    for statistics in genetic_algorithm.history:
+        if statistics.note:
+            print(f"  gen {statistics.generation:4d}: {statistics.note}")
+    print(f"Final mutation rate: {genetic_algorithm.mutation_rate:g}\n")
 
     # 3. Report the best schedule and write it to the output file
-    text = format_schedule(fit, rooms, times, facs)
-    print(text)
-    with open(OUTPUT_FILE, "w") as fh:
-        fh.write(f"Final mutation rate {ga.mutation_rate:g}, population {cfg.population_size}, "
-                 f"{ga.generation} generations\n\n{text}\n")
+    schedule_text = format_schedule(best_fitness, rooms, times, facilitators)
+    print(schedule_text)
+    with open(OUTPUT_FILE, "w") as output_file:
+        output_file.write(f"Final mutation rate {genetic_algorithm.mutation_rate:g}, "
+                          f"population {settings.population_size}, "
+                          f"{genetic_algorithm.generation} generations\n\n{schedule_text}\n")
     print(f"\nSchedule written to {OUTPUT_FILE}\n")
 
     # 4. Fitness chart in the terminal
-    plot(ga.history)
+    plot_fitness_history(genetic_algorithm.history)
 
 
 if __name__ == "__main__":

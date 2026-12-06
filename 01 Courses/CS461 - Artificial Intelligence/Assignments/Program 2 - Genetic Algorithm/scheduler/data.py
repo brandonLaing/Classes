@@ -1,10 +1,11 @@
 """All of the problem data from Appendix A, plus the lookup tables the fitness
 function uses.
 
-Everything is stored by *index* so a schedule can be three small integer arrays:
-    rooms[a], times[a], facs[a]   for activity a = 0..10
-That makes the whole population a set of NumPy arrays of shape (N, 11), which
-lets the fitness function score every schedule at once (vectorized).
+Everything is stored by *index*, so a schedule is three small integer arrays:
+    rooms[activity_index], times[activity_index], facilitators[activity_index]
+for activity_index = 0..10. That makes the whole population a set of NumPy
+arrays of shape (population_size, 11), which lets the fitness function score
+every schedule at once (vectorized).
 """
 from dataclasses import dataclass, field
 
@@ -16,9 +17,10 @@ FACILITATORS = ["Lock", "Glen", "Banks", "Richards", "Shaw",
                 "Singer", "Uther", "Tyler", "Numen", "Zeldin"]
 
 TIMES = ["10 AM", "11 AM", "12 PM", "1 PM", "2 PM", "3 PM"]
-# Slot i is i hours after 10 AM, so |slot_a - slot_b| is the gap in hours.
+# Time slot i is i hours after 10 AM, so the difference between two slot
+# numbers is the number of hours between them.
 
-# (name, capacity)
+# (room name, capacity)
 ROOMS = [
     ("Beach 201", 18),
     ("Beach 301", 25),
@@ -36,22 +38,22 @@ ROOMS = [
 class Activity:
     name: str
     enrollment: int
-    preferred: tuple
-    other: tuple
+    preferred_facilitators: tuple
+    other_facilitators: tuple
 
 
-_P101 = ("Glen", "Lock", "Banks")
-_O101 = ("Numen", "Richards", "Shaw", "Singer")
-_P201 = ("Glen", "Banks", "Zeldin", "Lock", "Singer")
-_O201 = ("Richards", "Uther", "Shaw")
+SLA101_PREFERRED_FACILITATORS = ("Glen", "Lock", "Banks")
+SLA101_OTHER_FACILITATORS = ("Numen", "Richards", "Shaw", "Singer")
+SLA201_PREFERRED_FACILITATORS = ("Glen", "Banks", "Zeldin", "Lock", "Singer")
+SLA201_OTHER_FACILITATORS = ("Richards", "Uther", "Shaw")
 
 ACTIVITIES = [
-    Activity("SLA101A", 40, _P101, _O101),
-    Activity("SLA101B", 35, _P101, _O101),
-    Activity("SLA191A", 45, _P101, _O101),
-    Activity("SLA191B", 40, _P101, _O101),
-    Activity("SLA201", 60, _P201, _O201),
-    Activity("SLA291", 50, _P201, _O201),
+    Activity("SLA101A", 40, SLA101_PREFERRED_FACILITATORS, SLA101_OTHER_FACILITATORS),
+    Activity("SLA101B", 35, SLA101_PREFERRED_FACILITATORS, SLA101_OTHER_FACILITATORS),
+    Activity("SLA191A", 45, SLA101_PREFERRED_FACILITATORS, SLA101_OTHER_FACILITATORS),
+    Activity("SLA191B", 40, SLA101_PREFERRED_FACILITATORS, SLA101_OTHER_FACILITATORS),
+    Activity("SLA201", 60, SLA201_PREFERRED_FACILITATORS, SLA201_OTHER_FACILITATORS),
+    Activity("SLA291", 50, SLA201_PREFERRED_FACILITATORS, SLA201_OTHER_FACILITATORS),
     Activity("SLA303", 25, ("Glen", "Zeldin"), ("Banks",)),
     Activity("SLA304", 20, ("Singer", "Uther"), ("Richards",)),
     Activity("SLA394", 15, ("Tyler", "Singer"), ("Richards", "Zeldin")),
@@ -60,24 +62,27 @@ ACTIVITIES = [
     Activity("SLA451", 90, ("Lock", "Banks", "Zeldin"), ("Tyler", "Singer", "Shaw", "Glen")),
 ]
 
-N_ACT, N_ROOM, N_TIME, N_FAC = len(ACTIVITIES), len(ROOMS), len(TIMES), len(FACILITATORS)
+NUMBER_OF_ACTIVITIES = len(ACTIVITIES)
+NUMBER_OF_ROOMS = len(ROOMS)
+NUMBER_OF_TIMES = len(TIMES)
+NUMBER_OF_FACILITATORS = len(FACILITATORS)
 
-ACT_INDEX = {a.name: i for i, a in enumerate(ACTIVITIES)}
-FAC_INDEX = {f: i for i, f in enumerate(FACILITATORS)}
-TYLER = FAC_INDEX["Tyler"]
+ACTIVITY_INDEX_BY_NAME = {activity.name: index for index, activity in enumerate(ACTIVITIES)}
+FACILITATOR_INDEX_BY_NAME = {name: index for index, name in enumerate(FACILITATORS)}
+TYLER_INDEX = FACILITATOR_INDEX_BY_NAME["Tyler"]
 
-SLA101 = (ACT_INDEX["SLA101A"], ACT_INDEX["SLA101B"])
-SLA191 = (ACT_INDEX["SLA191A"], ACT_INDEX["SLA191B"])
+SLA101_SECTIONS = (ACTIVITY_INDEX_BY_NAME["SLA101A"], ACTIVITY_INDEX_BY_NAME["SLA101B"])
+SLA191_SECTIONS = (ACTIVITY_INDEX_BY_NAME["SLA191A"], ACTIVITY_INDEX_BY_NAME["SLA191B"])
 
-
-# True for rooms in Roman or Beach (used by the "consecutive slots" rules).
-ROMAN_OR_BEACH = np.array([name.split()[0] in ("Roman", "Beach") for name, _ in ROOMS])
+# True for rooms in the Roman or Beach buildings (used by the "consecutive slots" rules).
+ROOM_IS_IN_ROMAN_OR_BEACH = np.array([room_name.split()[0] in ("Roman", "Beach")
+                                      for room_name, _ in ROOMS])
 
 
 # ----------------------------------------------------------- lookup tables --
 
 def room_size_score(enrollment: int, capacity: int) -> float:
-    """Base rubric (Appendix A)."""
+    """Room-size part of the rubric (Appendix A)."""
     if capacity < enrollment:
         return -0.5
     if capacity > 3 * enrollment:
@@ -87,24 +92,27 @@ def room_size_score(enrollment: int, capacity: int) -> float:
     return 0.3
 
 
-def facilitator_score(act: Activity, fac: str) -> float:
-    if fac in act.preferred:
+def facilitator_score(activity: Activity, facilitator: str) -> float:
+    """Facilitator part of the rubric: preferred / other listed / anyone else."""
+    if facilitator in activity.preferred_facilitators:
         return 0.5
-    if fac in act.other:
+    if facilitator in activity.other_facilitators:
         return 0.2
     return -0.1
 
 
 @dataclass
-class Rules:
-    """Lookup tables built once from the rubric."""
-    size_tbl: np.ndarray = field(init=False)
-    pref_tbl: np.ndarray = field(init=False)
+class ScoringTables:
+    """Lookup tables built once from the rubric, so scoring is just indexing."""
+    room_size_score_table: np.ndarray = field(init=False)
+    facilitator_score_table: np.ndarray = field(init=False)
 
     def __post_init__(self):
-        # size_tbl[a, r] = room-size score for activity a in room r
-        self.size_tbl = np.array([[room_size_score(a.enrollment, cap) for (_, cap) in ROOMS]
-                                  for a in ACTIVITIES])
-        # pref_tbl[a, f] = +0.5 / +0.2 / -0.1
-        self.pref_tbl = np.array([[facilitator_score(a, f) for f in FACILITATORS]
-                                  for a in ACTIVITIES])
+        # room_size_score_table[activity_index, room_index]
+        self.room_size_score_table = np.array(
+            [[room_size_score(activity.enrollment, capacity) for (_, capacity) in ROOMS]
+             for activity in ACTIVITIES])
+        # facilitator_score_table[activity_index, facilitator_index] = +0.5 / +0.2 / -0.1
+        self.facilitator_score_table = np.array(
+            [[facilitator_score(activity, facilitator) for facilitator in FACILITATORS]
+             for activity in ACTIVITIES])

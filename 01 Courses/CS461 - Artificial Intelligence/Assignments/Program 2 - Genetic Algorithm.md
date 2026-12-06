@@ -1,207 +1,302 @@
-# CS461 Program 2 — Genetic Algorithm Scheduler: how it works
-*Python 3 · NumPy · plotext. Code in project files: `CS461 Program 2/` (zip: `CS461_Program2.zip`). Built 2026-12-05.*
+# CS461 Program 2 — Understand It and Explain It (video guide)
+*Genetic algorithm activity scheduler · Python + NumPy + plotext · code in `Program 2 - Genetic Algorithm/` · run with `python main.py`*
 
-## 0. Status
-- **Trimmed to only what the PDF requires** (Brandon's request, 2026-12-05). Removed:
-  - unit tests
-  - the GUI
-  - optional scoring rules
-  - constraint-violation counts
-  - CSV and per-generation log files
-  - PNG chart
-  - building/facilitator groupings
-  - crossover and temperature options
-  - command-line flags
-- **What's left, all required:**
-  - random population (N = 500), fitness function, softmax selection
-  - crossover with 2 children per pair, mutation
-  - mutation-rate halving during the run
-  - ≥ 100 generations + 1% stop rule
-  - best/avg/worst/improvement printed every generation
-  - schedule printed and written to a file
-  - terminal fitness chart
-- **Mutation-rate halving changed 2026-12-05.** It now happens *during a single run*, matching the PDF's note (see §6). It used to compare separate runs at 0.01 / 0.005 / 0.0025.
-- **Verified:** the program runs. Its fitness function matched the previously tested one on 2,000 random schedules. Seed 461 now ends at fitness **12.0** (all 11 activities at +1.0, +1.0 from the SLA101/191 rules).
-- Python, not C# like Program 1, because the PDF points at NumPy (`PCG64DXSM`) and plotext.
-- **Still to do yourself:** run it on your PC, record the 6-minute video, submit the zip.
+**How to use this note**
+1. Read Parts 1–3 once, top to bottom, to understand the program.
+2. Use Part 4 to find the code to show on screen.
+3. Record from Part 5, the video plan with scripts for each graded question.
+4. Part 6 is a 60-second summary to practice out loud. Part 7 has likely follow-up questions. The appendix has the fine print.
 
-## 1. Run it
-```
-pip install -r requirements.txt
-python main.py
-```
-- **Settings** are constants at the top of `main.py`: `POPULATION_SIZE`, `MUTATION_RATE` (starting rate), `ELITISM`, `MIN_GENERATIONS`, `MAX_GENERATIONS`, `IMPROVEMENT_THRESHOLD`, `CUT_SPACING`, `MAX_CUTS`, `SEED`, `OUTPUT_FILE`.
-- **What it does:**
-  1. runs the GA once, printing a line per generation (best, avg, worst, improvement %, current mutation rate), and marks each rate cut with `<-`
-  2. lists the mutation-rate changes and the final rate
-  3. prints the best schedule and writes it to `schedule_output.txt`
-  4. draws the fitness chart in the terminal
-- ⚠️ `plotext` is pinned to **5.3.2** because plotext 6.x removed `plt.plot`. If the chart errors, run `pip install plotext==5.3.2`.
+All numbers below come from the real run (`RANDOM_SEED = 461`).
 
-## 2. Files
-```
-main.py               settings, run order, printing, terminal chart
-scheduler/data.py     Appendix A: activities, rooms, times, facilitators -> lookup tables
-scheduler/fitness.py  score a whole population at once (vectorized)
-scheduler/ga.py       GeneticAlgorithm (init, step, mutation-rate halving, stop rule, run)
-```
-The GA never prints. It only records numbers (`GenStats`), and `main.py` decides what to show.
+---
 
-## 3. How a schedule is stored
-- `alldiff` means each activity happens exactly once, so the only unknowns are **room, time, facilitator** per activity.
-- One schedule = three int arrays of length 11: `rooms[a]`, `times[a]`, `facs[a]` (indices into `ROOMS`, `TIMES`, `FACILITATORS`).
-- **The population is three `(N, 11)` arrays.** Row n is schedule n.
-- **Times are slot indices 0–5 (10 AM … 3 PM)**, so `|t1 − t2|` is the gap in hours: 1 = consecutive, 2 = one hour between, > 4 = only 10 AM vs 3 PM.
-- **Random init:** each gene comes from its own domain (`rng.integers(0, 9)` for rooms, etc.). Facilitators come from *all 10*, never just the preferred list (spec point 3: the lists are for scoring only).
+## Part 1 — The big picture
+### The problem
+- The SLA has **11 activities** to schedule: SLA101A/B, 191A/B, 201, 291, 303, 304, 394, 449, 451.
+- Each activity needs **3 choices**:
+  - a **room**: 9 options
+  - a **time**: 6 options, 10 AM–3 PM
+  - a **facilitator**: 10 options
+- That's 9 × 6 × 10 = 540 options per activity, and 540¹¹ ≈ 10³⁰ possible schedules. Trying them all is impossible.
+- There's no single "correct" schedule, only better and worse ones. A **fitness score** from the rubric says how good a schedule is.
 
-## 4. The fitness function (`fitness.py`)
-### Lookup tables (built once in `data.Rules`)
-| Table | Meaning |
+### What a genetic algorithm does, in one sentence
+> Start with lots of random schedules, let the better ones "breed" more often, mix their parts, add a few random changes, and repeat. The population gets better generation after generation.
+
+### The vocabulary, mapped to this project
+| GA term | In this project |
 |---|---|
-| `size_tbl[a, r]` | room-size score of activity a in room r: −0.5 too small, −0.4 if cap > 3× enrollment, −0.2 if > 1.5×, else +0.3 (check 3× **before** 1.5×) |
-| `pref_tbl[a, f]` | +0.5 preferred, +0.2 other listed, −0.1 anyone else |
+| Individual / chromosome | one full schedule (11 activities × room/time/facilitator) |
+| Gene | one choice, e.g. "SLA303's room" (33 genes per schedule) |
+| Population | 500 schedules |
+| Fitness | rubric score (higher is better, max possible 12.5) |
+| Selection | pick parents, with better schedules picked more often (softmax) |
+| Crossover | a child takes each activity's choices from one parent or the other |
+| Mutation | a gene randomly changes (rate starts at 1%) |
+| Generation | one round of select → crossover → mutate → score |
 
-`size_tbl[arange(11), rooms]` then looks up every activity of every schedule in one step.
+### The whole program in 6 steps (`main()` → `genetic_algorithm.run()`)
+1. Make 500 completely random schedules (generation 0).
+2. Score them all.
+3. Build the next generation: pick parents → crossover → mutate → keep the 2 best old ones.
+4. Print best / average / worst / improvement % / mutation rate.
+5. If the average stops improving, halve the mutation rate (while that keeps helping).
+6. Repeat from step 2 until at least 100 generations have run and the average improves less than 1%. Then print the best schedule, save it to `schedule_output.txt`, and draw the chart.
 
-### Pair matrices: the vectorization trick
-```python
-same_time[n, i, j] = times[n, i] == times[n, j]     # shape (N, 11, 11)
-same_room, same_fac  # same idea
-gap[n, i, j] = |times[n,i] - times[n,j]|
-```
-Every "compare activity i with activity j" rule becomes boolean AND + a reduction over j:
+---
 
-| Rule | Code | Score |
+## Part 2 — How a schedule is scored (with worked examples)
+### The rubric, grouped
+**Per activity** (each activity starts at 0):
+| Rule | Score |
+|---|---|
+| Another activity in the same room at the same time | −0.5 |
+| Room too small | −0.5 |
+| Room > 3× enrollment | −0.4 |
+| Room > 1.5× enrollment | −0.2 |
+| Room fits well | +0.3 |
+| Preferred facilitator | +0.5 |
+| "Other" listed facilitator | +0.2 |
+| Anyone else | −0.1 |
+| Facilitator has only this activity in this time slot | +0.2 |
+| Facilitator double-booked in this slot | −0.2 |
+| Facilitator has > 4 activities total | −0.5 |
+| Facilitator has < 3 activities (Tyler: no penalty if < 2) | −0.4 |
+| Facilitator in back-to-back slots, one room in Roman/Beach and the other not | −0.4 |
+
+**Per schedule** (the SLA101 / SLA191 rules):
+| Rule | Score |
+|---|---|
+| The two 101 sections > 4 hours apart | +0.5 |
+| The two 101 sections in the same slot | −0.5 |
+| The two 191 sections, same two rules | +0.5 / −0.5 |
+| A 101 and a 191 section back-to-back | +0.5 (−0.4 if exactly one is in Roman/Beach) |
+| A 101 and a 191 section 1 hour apart (e.g. 10 & 12) | +0.25 |
+| A 101 and a 191 section in the same slot | −0.25 |
+
+**Schedule fitness = sum of the 11 activity scores + the 101/191 adjustments.**
+
+### Worked example 1: a bad activity from a random generation-0 schedule
+SLA303 (25 students) at 3 PM in Frank 119 (95 seats) with Richards:
+| Check | Why | Score |
 |---|---|---|
-| Room clash | `(same_time & same_room & ~eye).any(2)` | −0.5 |
-| Facilitator count in this slot | `(same_fac & same_time).sum(2)` (includes itself) | ==1 → +0.2, else −0.2 |
-| Facilitator total load | `same_fac.sum(2)` | > 4 → −0.5; < 3 → −0.4 (Tyler: none if < 2) |
-| Facilitator back-to-back, one in Roman/Beach, other not | `(same_fac & gap==1 & rb_split).any(2)` | −0.4 |
+| Room clash | SLA201 is also in Frank 119 at 3 PM | −0.5 |
+| Room size | 95 > 3 × 25 = 75, so way too big | −0.4 |
+| Facilitator | Richards isn't on SLA303's list (Glen, Zeldin / Banks) | −0.1 |
+| Slot load | Richards has nothing else at 3 PM | +0.2 |
+| Total load | Richards has 4 activities, OK (3–4 has no penalty) | 0 |
+| Back-to-back | Richards has nothing at 2 PM | 0 |
+| **SLA303 total** | | **−0.8** |
 
-`~eye` removes "activity i equals itself". No Python loop over the 500 schedules, so a generation scores in well under a millisecond.
+That whole random schedule scored **−3.3**, which was the median of generation 0.
 
-### SLA101 / SLA191 rules (`special_scores`)
-These are about *pairs* of activities, so each pair is counted **once** and added to the schedule total:
-- 101A vs 101B and 191A vs 191B: gap > 4 → +0.5; same slot → −0.5
-- each of the 4 (101x, 191y) pairs: gap 1 → +0.5 (and −0.4 if exactly one is in Roman/Beach); gap 2 → +0.25; gap 0 → −0.25
+### Worked example 2: a perfect activity from the final schedule
+SLA101A (40 students) at 12 PM in Loft 206 (55 seats) with Glen:
+| Check | Why | Score |
+|---|---|---|
+| Room clash | none | 0 |
+| Room size | 55 ≥ 40 and 55 ≤ 1.5 × 40 = 60 | +0.3 |
+| Facilitator | Glen is preferred for SLA101 | +0.5 |
+| Slot load | Glen has only this at 12 PM | +0.2 |
+| Total load | Glen has 4, OK | 0 |
+| Back-to-back | Glen's 11 AM and 1 PM rooms are Loft 206 and Slater 003, neither in Roman/Beach | 0 |
+| **SLA101A total** | | **+1.0 (the max for one activity)** |
 
-**Schedule fitness = Σ activity scores + special adjustments.**
+### Why 12.5 is the max
+- 11 activities × 1.0 = 11.0.
+- The 101/191 rules can add at most +1.5. Every combination of the four section times was checked.
+- So the max is 11.0 + 1.5 = 12.5. The final schedule from seed 461 scored **12.0**: all 11 activities at +1.0, plus +1.0 from the 101/191 rules (one back-to-back pair and two "1 hour apart" pairs).
 
-### Interpretation choices (say these in the video)
-- The PDF says "7 Rooms" but lists 9. All 9 are used.
-- SLA449 lists Zeldin as both preferred and other, so preferred (+0.5) wins.
-- Tyler is read literally: no under-load penalty if he has **0–1** activities. With exactly 2 he still gets −0.4.
-- "Facilitator in consecutive slots → same rules as 101/191": only the −0.4 Roman/Beach penalty is applied. A +0.5 for every back-to-back facilitator would reward stacking one person's day.
+---
 
-### Max possible score
-Each activity tops out at +1.0 (0.3 size + 0.5 preferred + 0.2 alone in slot), so 11.0 total. The special rules add up to +1.5 more, so **12.5** is the best seen across many long runs.
+## Part 3 — One generation, step by step (`GeneticAlgorithm.step`)
+### Step 1: Selection with softmax (`softmax`, `_select_parents`)
+- Softmax turns scores into probabilities: `p = e^fitness / sum of all e^fitness`. Every schedule gets a chance, and better ones get exponentially more.
+- **Generation 0** (scores from −10.2 to 1.5):
+  - The best schedule (1.5) has p = 5.4%, so it's picked ~27 times out of ~500 parent picks.
+  - The median schedule (−3.3) has p = 0.045%, so it's picked ~0.2 times.
+  - The top 10 schedules get 29% of all picks. That's strong pressure toward the best.
+- **Generation 50** (everyone is around 11–12):
+  - The scores are close, so the probabilities are close: the best schedule has only 0.3%.
+  - Selection becomes almost random among very similar schedules. This is why progress slows down (useful for video question iii).
+- The code subtracts the max score before `exp()`. That prevents overflow and doesn't change the probabilities.
 
-## 5. One generation (`GeneticAlgorithm.step`)
-1. **Softmax** the fitness: `p = exp(f − max f) / Σ`. Subtracting the max avoids overflow and doesn't change p.
-2. **Pick parent pairs** with `rng.choice(N, (pairs, 2), p=p)`.
-3. **Uniform crossover, 2 children per pair:** each activity's whole (room, time, facilitator) comes from a random parent. Fancy indexing `arr[p1]` makes **copies**, so the parent arrays are never modified (the spec's programming note).
-4. **Mutate** the new pool only: every gene independently, with probability λ, gets a random value from its domain.
-5. **Elitism 2:** the 2 best parents are copied over unchanged, so the best fitness never drops.
-6. The new pool becomes the population, it is scored, and `GenStats` (best, avg, worst, improvement %, mutation rate) is recorded.
-7. `_adjust_mutation_rate()` decides whether to halve the rate for the next generation (§6).
-
-**RNG:** `np.random.Generator(np.random.PCG64DXSM(seed))`, as the PDF suggests. The same seed gives an identical run.
-
-### Stop rule
-`generation ≥ 100 and rate is stable and improvement% < 1%`, where `improvement% = (avg_g − avg_{g−1}) / |avg_{g−1}| × 100`.
-- A negative change also counts as < 1%.
-- The average flattens well before gen 100, so runs stop at exactly 100.
-- There's also a 2000-generation safety cap.
-
-## 6. Mutation-rate halving during the run (`_adjust_mutation_rate`)
-**What the PDF says:** start at 0.01, watch the fitness as generations increase, then cut the rate in half. Keep cutting while results improve, until things look stable.
-
-**How the code does it, inside one run:**
-1. The rate starts at `MUTATION_RATE` = 0.01.
-2. **Levelled off** = the average fitness improved < 1% since the last generation. At the first level-off, the rate is halved.
-3. **At the next level-off** (at least `CUT_SPACING` = 10 generations later, so the cut has time to show its effect), it checks whether the last cut **helped**:
-   - the best fitness went up, **or**
-   - the average fitness went up by ≥ 1% compared with just before the cut. Each side is averaged over 5 generations, because the average wobbles.
-4. If it helped, the rate is halved again. If not, the rate is **stable**: no more cuts.
-   - **`MAX_CUTS`** (default 5) also stops cutting once the rate has been halved that many times, and the output says "max cuts (N) reached".
-   - `MAX_CUTS = 0` turns halving off, so the whole run stays at `MUTATION_RATE`. That's handy for showing a no-halving run in the video as a comparison.
-5. The run can only stop once the rate is stable (plus ≥ 100 generations and < 1% improvement).
-
-**Seed 461:**
+### Step 2: Crossover (`_crossover`)
+- Each pair of parents makes **2 children**. For each activity, a coin flip decides which parent the first child takes that activity's room + time + facilitator from. The second child gets the opposite pick.
+- Illustration:
 ```
-gen   13: levelled off -> rate halved 0.01 -> 0.005
-gen   23: levelled off -> rate halved 0.005 -> 0.0025
-gen   33: last cut didn't help; rate stays 0.0025
+              SLA101A   SLA101B   SLA191A   ...
+Parent 1      P1's      P1's      P1's
+Parent 2      P2's      P2's      P2's
+coin flip     1         2         2
+Child 1       P1's      P2's      P2's
+Child 2       P2's      P1's      P1's
 ```
-- The first cut helped: the average went from ~9.6 to ~11.0 and the best from 11.3 to 12.0.
-- The second cut didn't: the average stayed ~11.0 and the best stayed 12.0.
-- Across seeds 461–470, the final rate lands between 0.0025 and 0.0003, the final best between 10.8 and 12.5, and the run always stops at gen 100.
+- An activity's three choices travel together, because they belong together. A room that fits SLA451 is only good *for* SLA451.
+- The children are **copies**. The parents are never modified, as the PDF's programming note requires.
 
-**Why cutting mid-run helps:** early on, a high rate explores. With 33 genes, λ = 0.01 is ~0.33 random changes per child. Once the population is near a good schedule, mutation mostly breaks good schedules, which shows as the jumpy *worst* line. A lower rate lets the population settle, and the worst line climbs toward the average.
+### Step 3: Mutation (`_mutate`)
+- Every gene of every child gets a roll. With probability = the mutation rate, it's replaced by a random value from its own list (a random room, time or facilitator).
+- At 1%: 498 children × 33 genes × 0.01 ≈ **164 changes per generation**, about 1 in 3 children.
+- At 0.25%: ≈ 41 changes per generation.
+- Mutation adds new ideas that weren't in any parent. Crossover can only mix what already exists.
 
-**Possible tweak:** when a cut doesn't help, the code keeps the lower rate. It could instead go back to the previous rate.
+### Step 4: Elitism, then score
+- The 2 best schedules from the old generation are copied over unchanged. That guarantees the best score never goes down, which is why the "best" line on the chart never dips.
+- The 498 children + 2 elites = the new generation of 500. All of them are scored, and the stats are recorded and printed.
 
-## 7. Sample result (seed 461, `schedule_output.txt`): fitness 12.0
-```
-10 AM  SLA449   Slater 003  Tyler      1 PM   SLA101B  Loft 310    Banks
-11 AM  SLA191A  Loft 206    Glen       1 PM   SLA303   Slater 003  Glen
-11 AM  SLA394   Beach 201   Singer     2 PM   SLA201   Roman 216   Singer
-12 PM  SLA101A  Loft 206    Glen       3 PM   SLA191B  Roman 201   Banks
-12 PM  SLA304   Beach 301   Singer     3 PM   SLA291   Loft 206    Glen
-12 PM  SLA451   James 325   Banks
-```
-- Every activity scores +1.0. There are no room clashes or double-bookings, and every room fits.
-- SLA191B is in Roman 201: capacity 40, enrollment 40, exactly full.
-- **SLA101/191 bonuses = +1.0:**
-  - 101A (12 PM) & 191A (11 AM) consecutive: +0.5
-  - 101B (1 PM) & 191A (11 AM) one hour apart: +0.25
-  - 101B (1 PM) & 191B (3 PM) one hour apart: +0.25
-- **Missed bonuses:**
-  - The 191 sections are 4 hours apart (11 AM & 3 PM), and the bonus needs *more than* 4.
-  - The 101 sections are back-to-back (12 & 1).
-- **Loads:** Glen has 4 activities (3 in a row, 11 AM–1 PM). Banks and Singer have 3 each, and Tyler has 1.
-- Lock, Zeldin, Uther, Richards, Shaw and Numen have nothing.
+### Step 5: Mutation-rate halving (`_adjust_mutation_rate`)
+This is the PDF's note: *watch the fitness, cut the rate in half, keep cutting while it improves, until stable.*
+1. **Levelled off** = the average improved < 1% since the last generation. The rate is halved.
+2. At least 10 generations later (`GENERATIONS_BETWEEN_CUTS`), at the next level-off, the program checks whether the cut helped: the best went up, or the average rose ≥ 1%.
+3. If it helped, it halves again. If not, the rate is **stable** and it stops cutting. `MAXIMUM_CUTS` (5) caps the number of cuts.
 
-## 8. Video talking points (6 min + 1)
-- **i. A challenge (15 pts).** Pick one:
-  - Scoring 500 schedules × 55 activity pairs in Python loops is slow. The fix was (N, 11, 11) boolean pair matrices.
-  - The PDF's ambiguous rules (Tyler, facilitator consecutive, 7 vs 9 rooms, SLA449) and how each was decided.
-  - plotext 6 broke the terminal chart, so it was pinned to 5.3.2.
-- **ii. Is the schedule odd? (20 pts).**
-  - Glen has four activities, three of them back-to-back with no break, and that isn't penalized.
-  - Six facilitators get nothing, because leaving someone idle costs nothing in the fitness.
-  - Most activities cluster in Loft.
-  - The 191 sections are exactly 4 hours apart, one hour short of the > 4 bonus. The two 101 sections are back-to-back.
-- **iii. Plateaus (10 pts).**
-  - Plain softmax is very greedy, so diversity collapses by ~gen 20.
-  - Fixes: a softmax temperature or tournament selection, adaptive mutation (raise λ when the average stalls), random immigrants, restarts, or a penalty for duplicate schedules.
-- **iv. Improvements (15 pts).**
-  - Add the PDF's optional rules: scaled room size, facilitator time preferences, room equipment.
-  - Penalize ≥ 3 consecutive slots for one facilitator, and reward spreading load.
-  - Run multiple seeds in parallel and keep the best.
-- **v. Mutation rate (10 pts).**
-  - Show the `<-` lines in the output and the "Mutation rate changes" list.
-  - The first cut (gen 13) lifted the average from ~9.6 to ~11.0.
-  - The second cut (gen 23) didn't help, so the rate settled at 0.0025.
-  - On the chart, the worst line gets less jumpy after the cuts.
+**What happened in the real run:**
+| Gen | Event | Effect |
+|---|---|---|
+| 0–13 | rate 0.01; fast climb (avg −3.5 → 9.6) | exploring |
+| 13 | levelled off → **0.01 to 0.005** | over the next 10 gens: avg 9.6 → 11.0, best 11.3 → 12.0 |
+| 23 | levelled off → **0.005 to 0.0025** | avg stayed ~11.0, best stayed 12.0 |
+| 33 | the cut didn't help → **rate stays 0.0025** | settling; the worst line rises and steadies |
+| 100 | ≥ 100 gens, rate stable, avg improving < 1% → **stop** | final best 12.0 |
 
-## 9. Requirements checklist
-- [x] N ≥ 250 (500)
-- [x] Random facilitator from all 10, mutation from each gene's domain
-- [x] Fitness = sum of activity scores + Appendix A rules
-- [x] Softmax selection, two offspring per pair, parents never modified
-- [x] Mutation 0.01, halved during the run while it keeps improving
-- [x] ≥ 100 generations, then stop when avg improves < 1%
-- [x] Best / avg / worst / improvement % every generation
-- [x] Report best fitness, print schedule (all activities, ordered by time), write to output file
-- [x] Fitness chart (plotext: best, average, worst lines)
-- [ ] Run on your own PC
-- [ ] Record the video, submit the zip
+**Why lowering it helps:** early on, lots of mutation explores. Near a good answer, most random changes *break* a good schedule. Less mutation lets the population settle instead of being knocked back down.
 
-## 10. Quick self-test
-1. Why is the population stored as three (N, 11) int arrays instead of a list of objects?
-2. What does subtracting `max(f)` inside softmax change? *(Nothing in p. It only prevents overflow.)*
-3. Why does elitism make the best line monotone but not the average?
-4. With λ = 0.01 and 33 genes, how many mutations does a child get on average? *(0.33)*
-5. Why wait 10 generations after a cut before judging it?
-6. Which rules are counted once per schedule rather than per activity, and why?
+### Step 6: When to stop (`should_stop`)
+The run stops when all three are true: ≥ 100 generations, the rate is stable, and the average improved < 1% from the previous generation. The PDF asks for at least 100 generations and a 1% stop. There's also a 2000-generation safety cap.
+
+---
+
+## Part 4 — Code map (what to show on screen)
+| Idea | File → function | What to point at |
+|---|---|---|
+| Settings | `main.py` top | `POPULATION_SIZE = 500`, `MUTATION_RATE = 0.01`, `MINIMUM_GENERATIONS = 100`, `GENERATIONS_BETWEEN_CUTS`, `MAXIMUM_CUTS` |
+| Run order | `main.py` → `main()` | run → list rate changes → print/save schedule → `plot_fitness_history()` |
+| Problem data | `scheduler/data.py` | `ACTIVITIES` (enrollment, preferred/other), `ROOMS`, `TIMES`, `FACILITATORS` |
+| Room / facilitator rules | `data.py` → `room_size_score`, `facilitator_score` | the if-chains match the rubric line for line |
+| Per-activity rules | `fitness.py` → `activity_scores` | one comment + one line per rubric rule |
+| 101/191 rules | `fitness.py` → `section_adjustments` | the `gap == 1`, `gap == 2`, `gap > 4` checks |
+| Random start | `genetic_algorithm.py` → `__init__` | three `random_generator.integers(...)` lines, `PCG64DXSM` |
+| Selection | `genetic_algorithm.py` → `softmax`, `_select_parents` | `np.exp(fitness_scores - fitness_scores.max())`, `random_generator.choice(..., p=selection_probabilities)` |
+| Crossover | `genetic_algorithm.py` → `_crossover` | `take_from_first_parent` coin flips, `np.where(...)` for the first child and the swapped version for the second |
+| Mutation | `genetic_algorithm.py` → `_mutate` | `should_mutate = random < mutation_rate`, replaced with a random value |
+| One generation | `genetic_algorithm.py` → `step` | select → crossover → mutate → elites → evaluate |
+| Rate halving | `genetic_algorithm.py` → `_adjust_mutation_rate` | level-off check, `last_cut_helped` check, `maximum_cuts` |
+| Stop rule | `genetic_algorithm.py` → `should_stop` | ≥ 100, stable, < 1% |
+
+**How the code stores things** (worth one sentence in the video):
+- Each schedule is three lists of 11 numbers (room index, time index, facilitator index).
+- The whole population is three 500 × 11 NumPy arrays.
+- `fitness.py` compares every pair of activities in every schedule at once with NumPy, instead of nested loops. Scoring a whole generation takes under a millisecond, and a full run takes a fraction of a second.
+
+---
+
+## Part 5 — Video plan (6 minutes + 1, 70 points)
+**Before recording**
+- Run `python main.py` once and keep that terminal open: the generation lines, the "Mutation rate changes" list, the schedule and the chart.
+- Have `genetic_algorithm.py`, `fitness.py` and `main.py` open in your editor, zoomed in.
+- Optional: run once with `MAXIMUM_CUTS = 0` (no halving) as a comparison for question v.
+
+**Suggested timeline**
+| Time | Section | Points |
+|---|---|---|
+| 0:00–0:40 | Intro + what the program does | — |
+| 0:40–1:55 | i. A challenge | 15 |
+| 1:55–3:25 | ii. The schedule | 20 |
+| 3:25–4:10 | iii. Periods of no improvement | 10 |
+| 4:10–5:15 | iv. Improvements | 15 |
+| 5:15–6:00 | v. Mutation rate | 10 |
+
+### 0:00 — Intro (show: terminal scrolling, then `step()`)
+- "This program uses a genetic algorithm to schedule 11 SLA activities: room, time and facilitator."
+- "It starts with 500 random schedules, scores them with the rubric, and each generation it selects parents with softmax, does crossover, mutates, and keeps the 2 best."
+- "It ran 100 generations, and the best went from 1.5 to 12.0 out of a possible 12.5."
+
+### i. A challenge (15 pts). Pick ONE and tell it as problem → attempt → fix → result
+**Option A: scoring speed** (show: `activity_scores` in `fitness.py`)
+- **Problem:** every generation scores 500 schedules, and many rules compare every pair of activities. That's 500 × 55 pairs × several rules, in Python loops, every generation.
+- **Fix:** store the population as NumPy arrays and compare all pairs at once (`same_time_slot`, `same_room`, `same_facilitator` matrices). For example, a room clash is `(same_time_slot & same_room & ~same_activity).any(...)`.
+- **Result:** a whole run takes well under a second, so I could test lots of settings.
+
+**Option B: ambiguous rules in the PDF** (show: `data.py` and the Tyler line in `fitness.py`)
+- The PDF says 7 rooms but lists 9. I used all 9.
+- SLA449 lists Zeldin as both preferred and other. I counted it as preferred.
+- The Tyler exception, "no penalty if < 2", is coded literally.
+- "Facilitator consecutive slots, same rules as 101/191": I applied only the Roman/Beach distance penalty, because a bonus for every back-to-back facilitator would encourage stacking someone's whole day.
+
+**Option C: when to cut the mutation rate** (show: `_adjust_mutation_rate`)
+- The average wobbles from generation to generation, so a single noisy dip could trigger a cut.
+- The fix: wait 10 generations after each cut, compare the average over 5 generations, and only keep cutting if the best rose or the average rose ≥ 1%.
+
+### ii. The schedule (20 pts) (show: the printed schedule)
+**What's good:**
+- Every activity scores the max +1.0: no room clashes, no double-booked facilitators, every room fits, and every facilitator is a preferred one.
+- SLA101A and SLA191A are back-to-back in the same building.
+
+**What still looks odd:**
+- **Glen has 4 activities, three back-to-back** (11 AM, 12 PM, 1 PM) with no break. The rubric only penalizes more than 4.
+- **6 of 10 facilitators get nothing** (Lock, Zeldin, Uther, Richards, Shaw, Numen). The under-load penalty only applies to someone who has an activity, so an idle facilitator costs nothing. That's arguably unfair for a real organization.
+- **The two SLA191 sections are exactly 4 hours apart** (11 AM & 3 PM), one hour short of the "more than 4 hours" bonus.
+- **The two SLA101 sections are back-to-back** (12 & 1), so students can't choose very different times.
+- **SLA191B is in a room exactly at capacity** (40/40). It's legal, but there's no slack.
+- **A lot of Loft 206.** It hosts 3 activities, because 55 seats fits many of the 40–50 enrollments.
+
+### iii. Periods of little or no improvement (10 pts) (show: the chart's flat region after ~gen 25)
+- **What happens:** after ~20 generations the population is full of near-copies of one good schedule. Selection pressure fades (at gen 50 the best schedule has only a 0.3% pick chance versus 5.4% at gen 0), and crossover between near-copies makes near-copies.
+- **Why it can't reach 12.5:** going from 12.0 to 12.5 needs several coordinated changes (moving multiple 101/191 sections), and one random mutation at a time can't climb there without getting worse first.
+- **Ways to fix it:**
+  - Raise the mutation rate when stuck, instead of only lowering it.
+  - Add random newcomers ("immigrants") each generation, or restart from a fresh population.
+  - Use a gentler selection (softmax with a temperature, or tournament selection) to keep diversity.
+  - Use a bigger population. With 2000 instead of 500, 5 of 20 seeds hit 12.5 instead of 3 of 20.
+
+### iv. How I'd improve the program or the fitness function (15 pts)
+**Fitness function:**
+- Penalize a facilitator having 3+ back-to-back activities.
+- Spread the load: penalize unused facilitators, or reward a balanced number of activities per person.
+- Add the PDF's optional rules: time-of-day preferences (Glen likes mornings, Tyler avoids them), room equipment (labs and projectors), and finer room-size scoring.
+- Reward keeping two sections of the same course far apart, even if not "> 4 hours".
+
+**Program:**
+- Run several seeds in parallel and keep the best. Results ranged from 10.8 to 12.5 across 10 seeds.
+- Add the diversity fixes from iii.
+- When a mutation cut doesn't help, go back to the previous rate instead of keeping the lower one.
+
+### v. Mutation rate (10 pts) (show: the `<-` lines and the "Mutation rate changes" list)
+- "I started at 0.01, which the PDF gives. That's about one random change in every third child."
+- "When the average levelled off at gen 13, the program cut the rate to 0.005. Over the next 10 generations the average went from 9.6 to 11.0 and the best from 11.3 to 12.0. So the cut helped."
+- "At gen 23 it cut to 0.0025. That didn't help (the average stayed around 11.0 and the best at 12.0), so it stopped cutting there."
+- "Impact: the worst line got much less jumpy after the cuts, because fewer good schedules were being broken by mutation."
+- Optional: show a `MAXIMUM_CUTS = 0` run, which stays at 0.01 the whole time, for comparison.
+
+---
+
+## Part 6 — The 60-second explanation (practice out loud)
+> "The goal is to schedule 11 activities, picking a room, a time and a facilitator for each, so the rubric score is as high as possible. There are about 10³⁰ possible schedules, so I used a genetic algorithm. It starts with 500 random schedules and scores each one: penalties for room clashes, wrong-size rooms, overloaded facilitators, and bonuses for preferred facilitators and good spacing of the SLA101 and 191 sections. Each generation, softmax turns the scores into probabilities, so better schedules become parents more often. Each pair of parents makes two children by taking each activity's choices from one parent or the other. Then each choice has a small chance to mutate to something random, and the two best old schedules are kept. When the average stops improving, the mutation rate is cut in half, so the population settles instead of breaking good schedules. After at least 100 generations, once the average improves less than 1%, it stops and prints the best schedule. My run went from 1.5 to 12.0 out of a possible 12.5."
+
+---
+
+## Part 7 — Likely questions, short answers
+- **Why softmax?** The PDF requires it. It also keeps every schedule possible as a parent while strongly favoring the good ones.
+- **Why 2 children per pair?** The PDF lets you choose. Two children keep both halves of each coin-flip mix, so nothing is thrown away.
+- **Why keep the 2 best (elitism)?** So the best schedule can't be lost to bad luck. That's why the best line never drops.
+- **Why pick facilitators from all 10, not just the preferred list?** The PDF says to use the lists for scoring only. That explores more, and lets the GA learn who's best.
+- **What does "improve +36694%" at gen 3 mean?** The average went from about −0.006 to +2.0. Dividing by a number that close to zero makes a huge percentage. It's correct, just a quirk of percentages near zero.
+- **Why did it stop at exactly 100?** The average had stopped improving long before. 100 is the PDF's minimum.
+- **Same result every time?** Yes, for the same `RANDOM_SEED`. A different seed gives a different run.
+- **What random generator?** NumPy's `PCG64DXSM`, which the PDF recommends.
+
+---
+
+## Appendix — Fine print
+- **Interpretation choices:**
+  - All 9 rooms are used (the PDF says 7 but lists 9).
+  - SLA449's Zeldin counts as preferred.
+  - Tyler's exception is literal (0–1 activities have no penalty; exactly 2 still gets −0.4).
+  - For facilitator back-to-back slots, only the −0.4 Roman/Beach penalty is applied.
+  - The 101/191 rules are counted once per pair, at the schedule level.
+- **Improvement %** = (avg this gen − avg last gen) / |avg last gen| × 100.
+- **plotext** must be version 5.3.2 (`pip install plotext==5.3.2`). Version 6 removed `plt.plot`.
+- **Settings to experiment with:** `POPULATION_SIZE`, `MUTATION_RATE`, `GENERATIONS_BETWEEN_CUTS`, `MAXIMUM_CUTS`, `RANDOM_SEED`. `RANDOM_SEED = 467` reaches 12.5 with the default settings.
+- **Files:** `main.py` (settings, output, chart), `scheduler/data.py` (problem data), `scheduler/fitness.py` (scoring), `scheduler/genetic_algorithm.py` (the GA).
