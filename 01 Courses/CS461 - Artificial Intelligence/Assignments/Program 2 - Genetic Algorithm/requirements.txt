@@ -1,0 +1,2 @@
+numpy>=1.22          # PCG64DXSM generator + vectorized fitness
+plotext==5.3.2       # terminal chart (plotext 6.x changed its API)

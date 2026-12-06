@@ -1,0 +1,16 @@
+Final mutation rate 0.01, population 500, 2000 generations
+
+Best fitness: 12.500
+
+Time   Activity  Room         Cap  Enr  Facilitator
+10 AM  SLA191A   Loft 310      48   45  Glen
+10 AM  SLA304    Beach 301     25   20  Singer
+11 AM  SLA101A   Loft 206      55   40  Banks
+11 AM  SLA303    Slater 003    32   25  Glen
+11 AM  SLA394    Beach 201     18   15  Singer
+12 PM  SLA101B   Loft 310      48   35  Glen
+12 PM  SLA201    Roman 216     80   60  Singer
+12 PM  SLA449    Roman 201     40   30  Tyler
+1 PM   SLA191B   Loft 310      48   40  Glen
+1 PM   SLA291    Loft 206      55   50  Banks
+2 PM   SLA451    James 325    110   90  Banks
