@@ -3,6 +3,7 @@
 Run:  python main.py
 Change the settings below to try other values.
 """
+import numpy as np
 import plotext
 
 from scheduler import data
@@ -17,7 +18,8 @@ MAXIMUM_GENERATIONS = 2000           # safety cap
 IMPROVEMENT_THRESHOLD_PERCENT = -3.0 # "levelled off" / stop when average fitness improves less than this
 GENERATIONS_BETWEEN_CUTS = 10        # generations between mutation-rate cuts
 MAXIMUM_CUTS = 3                     # most times the mutation rate may be halved in one run
-RANDOM_SEED = 467
+USE_FIXED_SEED = False               # True: use RANDOM_SEED (same run every time). False: a new random seed each run
+RANDOM_SEED = 467                    # only used when USE_FIXED_SEED is True
 OUTPUT_FILE = "schedule_output.txt"
 
 
@@ -63,6 +65,14 @@ def plot_fitness_history(history):
 
 
 def main():
+    if USE_FIXED_SEED:
+        random_seed = RANDOM_SEED
+    else:
+        # Fresh randomness from the operating system. It's printed, so a good run can be repeated
+        # by setting USE_FIXED_SEED = True and RANDOM_SEED to this number.
+        random_seed = int(np.random.SeedSequence().entropy)
+    print(f"Random seed: {random_seed}" + ("" if USE_FIXED_SEED else " (new random seed for this run)") + "\n")
+
     settings = GeneticAlgorithmSettings(
         population_size=POPULATION_SIZE,
         mutation_rate=MUTATION_RATE,
@@ -72,7 +82,7 @@ def main():
         improvement_threshold_percent=IMPROVEMENT_THRESHOLD_PERCENT,
         generations_between_cuts=GENERATIONS_BETWEEN_CUTS,
         maximum_cuts=MAXIMUM_CUTS,
-        random_seed=RANDOM_SEED)
+        random_seed=random_seed)
 
     # 1. One run: print the metrics every generation (the rate is halved along the way)
     genetic_algorithm = GeneticAlgorithm(settings)
@@ -92,7 +102,8 @@ def main():
     schedule_text = format_schedule(best_fitness, rooms, times, facilitators)
     print(schedule_text)
     with open(OUTPUT_FILE, "w") as output_file:
-        output_file.write(f"Final mutation rate {genetic_algorithm.mutation_rate:g}, "
+        output_file.write(f"Random seed {random_seed}, "
+                          f"final mutation rate {genetic_algorithm.mutation_rate:g}, "
                           f"population {settings.population_size}, "
                           f"{genetic_algorithm.generation} generations\n\n{schedule_text}\n")
     print(f"\nSchedule written to {OUTPUT_FILE}\n")

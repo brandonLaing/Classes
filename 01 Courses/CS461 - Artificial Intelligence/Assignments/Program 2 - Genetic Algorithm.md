@@ -284,7 +284,7 @@ The run stops when all three are true: ≥ 100 generations, the rate is stable, 
 - **Why pick facilitators from all 10, not just the preferred list?** The PDF says to use the lists for scoring only. That explores more, and lets the GA learn who's best.
 - **What does "improve +36694%" at gen 3 mean?** The average went from about −0.006 to +2.0. Dividing by a number that close to zero makes a huge percentage. It's correct, just a quirk of percentages near zero.
 - **Why did it stop at exactly 100?** The average had stopped improving long before. 100 is the PDF's minimum.
-- **Same result every time?** Yes, for the same `RANDOM_SEED`. A different seed gives a different run.
+- **Same result every time?** Yes, with `USE_FIXED_SEED = True` and the same `RANDOM_SEED`. With `USE_FIXED_SEED = False`, every run is different, and the seed it used is printed.
 - **What random generator?** NumPy's `PCG64DXSM`, which the PDF recommends.
 
 ---
@@ -298,5 +298,6 @@ The run stops when all three are true: ≥ 100 generations, the rate is stable, 
   - The 101/191 rules are counted once per pair, at the schedule level.
 - **Improvement %** = (avg this gen − avg last gen) / |avg last gen| × 100.
 - **plotext** must be version 5.3.2 (`pip install plotext==5.3.2`). Version 6 removed `plt.plot`.
+- **Fixed or random seed:** `USE_FIXED_SEED = True` uses `RANDOM_SEED`, so the run is the same every time. `False` takes a fresh seed from the operating system each run. The seed is printed at the top and saved in `schedule_output.txt`, so you can repeat a good run by copying it into `RANDOM_SEED`.
 - **Settings to experiment with:** `POPULATION_SIZE`, `MUTATION_RATE`, `GENERATIONS_BETWEEN_CUTS`, `MAXIMUM_CUTS`, `RANDOM_SEED`. `RANDOM_SEED = 467` reaches 12.5 with the default settings.
 - **Files:** `main.py` (settings, output, chart), `scheduler/data.py` (problem data), `scheduler/fitness.py` (scoring), `scheduler/genetic_algorithm.py` (the GA).
