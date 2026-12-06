@@ -15,11 +15,11 @@ MUTATION_RATE = 0.01                 # starting rate; halved during the run whil
 ELITE_COUNT = 2                      # best parents copied unchanged each generation
 MINIMUM_GENERATIONS = 100            # spec: at least 100
 MAXIMUM_GENERATIONS = 2000           # safety cap
-IMPROVEMENT_THRESHOLD_PERCENT = -3.0 # "levelled off" / stop when average fitness improves less than this
+IMPROVEMENT_THRESHOLD_PERCENT = 1.0  # "levelled off" / stop when average fitness improves less than this
 GENERATIONS_BETWEEN_CUTS = 10        # generations between mutation-rate cuts
 MAXIMUM_CUTS = 3                     # most times the mutation rate may be halved in one run
-USE_FIXED_SEED = False               # True: use RANDOM_SEED (same run every time). False: a new random seed each run
-RANDOM_SEED = 467                    # only used when USE_FIXED_SEED is True
+USE_FIXED_SEED = True               # True: use RANDOM_SEED (same run every time). False: a new random seed each run
+RANDOM_SEED = 70                    # only used when USE_FIXED_SEED is True
 OUTPUT_FILE = "schedule_output.txt"
 
 
