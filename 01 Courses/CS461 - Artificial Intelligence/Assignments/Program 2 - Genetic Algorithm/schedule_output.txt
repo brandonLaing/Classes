@@ -1,0 +1,16 @@
+Random seed 70, final mutation rate 0.00125, population 500, 100 generations
+
+Best fitness: 12.500
+
+Time   Activity  Room         Cap  Enr  Facilitator
+10 AM  SLA191B   Loft 310      48   40  Banks
+10 AM  SLA291    Loft 206      55   50  Singer
+11 AM  SLA101B   Loft 310      48   35  Banks
+11 AM  SLA449    Slater 003    32   30  Tyler
+11 AM  SLA451    James 325    110   90  Zeldin
+12 PM  SLA304    Beach 301     25   20  Singer
+1 PM   SLA303    Slater 003    32   25  Zeldin
+2 PM   SLA101A   Loft 206      55   40  Banks
+2 PM   SLA394    Beach 201     18   15  Singer
+3 PM   SLA191A   Loft 206      55   45  Banks
+3 PM   SLA201    Roman 216     80   60  Zeldin
