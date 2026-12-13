@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "01 Courses/CS461 - Artificial Intelligence/CS461 - Artificial Intelligence.md",
+                "file": "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Final Review.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "CS461 - Artificial Intelligence"
+              "title": "CS304 Final Review"
             }
           }
         ]
@@ -200,20 +200,29 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "001351217762e66e",
+  "active": "d5257075da131360",
   "lastOpenFiles": [
-    "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/2026-12-06 01-29-01.mp4",
-    "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/__pycache__/main.cpython-312.pyc",
-    "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/__pycache__",
-    "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/find_max_seed.py",
-    "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/scheduler/__pycache__/genetic_algorithm.cpython-312.pyc",
-    "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/scheduler/genetic_algorithm.py",
+    "02 Concepts/Monitor.md",
+    "02 Concepts/MITRE ATT&CK.md",
+    "02 Concepts/Token.md",
+    "02 Concepts/Training Data Bias.md",
+    "02 Concepts/Two-Phase Locking.md",
+    "02 Concepts/Value (Attention).md",
+    "01 Courses/CS461 - Artificial Intelligence/CS461 - Artificial Intelligence.md",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Final Review.md",
+    "01 Courses/CS470 - Database Systems/Study Guides/CS470 Final Review.md",
+    "01 Courses/CS431 - Operating Systems/Study Guides/CS431 Final Review.md",
+    "01 Courses/CS470 - Database Systems/Study Guides/CS470_Final_Study_Guide - Tagged.pdf",
+    "01 Courses/CS431 - Operating Systems/Study Guides/CS431 Final Exam Sample Questions.pdf",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets/Chapter 8 review questions.pdf",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets/Computer_Ethics_Chapter2_Review.pdf",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets/Chapter 1 Review Questions and Key Terms.pdf",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets/Chapter 3 review questions.pdf",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets/Chapter 5 Review Questions-1.pdf",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets/Chapter 4 Review Questions-2.pdf",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets/Chapter 9 review questions.pdf",
+    "01 Courses/CS304 - Computer Ethics/Study Guides/Review Sheets/Chapter 6 review.pdf",
     "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/CS461 Program 2 Walkthrough.md",
-    "01 Courses/CS361 - Cybersecurity/Assignments/Healthcare_Ransomware_Slides.pptx",
-    "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/CS461-Prog2",
-    "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/scheduler/__pycache__/fitness.cpython-312.pyc",
-    "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/scheduler/__pycache__/ga.cpython-312.pyc",
-    "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/scheduler/__pycache__/__init__.cpython-312.pyc",
     "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/CS461_Program2/README.md",
     "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/README.md",
     "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm.md",
@@ -229,15 +238,6 @@
     "Attachments/Excalidraw/Drawing 2026-10-05 17.01.37.excalidraw.md",
     "01 Courses/CS431 - Operating Systems/Study Guides/CS431 Midterm Prep.md",
     "02 Concepts/Ethical Theories Compared.md",
-    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch4 Review.md",
-    "01 Courses/CS304 - Computer Ethics/Study Guides/CS304 Ch4 Prep.md",
-    "01 Courses/CS304 - Computer Ethics/CS304 - Computer Ethics.md",
-    "02 Concepts/GPT-3.md",
-    "00 Inbox/Untitled.md",
-    "01 Courses/CS470 - Database Systems/Study Guides/CS470 Exam 1 Prep.md",
-    "01 Courses/CS470 - Database Systems/Study Guides/CS470 Exam 1 Review.md",
-    "01 Courses/CS470 - Database Systems/CS470 - Database Systems.md",
-    "01 Courses/CS361 - Cybersecurity/Assignments/Module 5 - Blue River Security Protection Challenge.md",
     "Attachments/CS470_RA_1_base_tables.png",
     "Attachments/CS470_RA_2_unary_set_product.png",
     "Attachments/CS470_RA_4_division_aggregate.png",
