@@ -13,10 +13,10 @@
             "state": {
               "type": "pdf",
               "state": {
-                "file": "01 Courses/CS470 - Database Systems/Slides/Ch18 Algorithms for Query Processing and Optimization.pdf"
+                "file": "01 Courses/CS470 - Database Systems/Slides/Ch21 Concurrency Control Techniques.pdf"
               },
               "icon": "lucide-file-text",
-              "title": "Ch18 Algorithms for Query Processing and Optimization"
+              "title": "Ch21 Concurrency Control Techniques"
             }
           }
         ]
@@ -198,8 +198,9 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "001351217762e66e",
+  "active": "5aa9135a9e1761a7",
   "lastOpenFiles": [
+    "01 Courses/CS470 - Database Systems/Slides/Ch18 Algorithms for Query Processing and Optimization.pdf",
     "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/scheduler/__pycache__/__init__.cpython-312.pyc",
     "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/scheduler/__pycache__/genetic_algorithm.cpython-312.pyc",
     "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/scheduler/__pycache__/fitness.cpython-312.pyc",
@@ -210,7 +211,6 @@
     "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/scheduler/fitness.py",
     "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/scheduler/data.py",
     "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/scheduler",
-    "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/schedule_output.txt",
     "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/README.md",
     "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm/CS461 Program 2 Walkthrough.md",
     "01 Courses/CS461 - Artificial Intelligence/Assignments/Program 2 - Genetic Algorithm.md",
